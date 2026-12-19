@@ -1,0 +1,189 @@
+Yes, window type matters as well as dimensions. Glazing tint or coating, visible-light transmission, and the proportion of the window taken up by its frame can change how much daylight gets through. Whether it opens can also matter for ventilation.
+
+For a manageable project, you could either:
+- Hold the type constant and optimize the dimensions. This makes it easier to see how width and height affect your result.
+- Compare types as separate scenarios. For each type, optimize the dimensions, then compare the best daylight score and any cost or ventilation trade-offs.
+In the math, treat the type as a setting and the dimensions as variables. For example, a rough effective-aperture measure is
+\[
+A_{\text{effective}} \approx wh \times T_v \times (1-\text{frame fraction}),
+\]
+where \(T_v\) is the glazing’s visible-light transmittance. This is only a simplifying proxy; actual room light also depends on placement, orientation, shading, and time of day. You can use derivatives to optimize the dimensions for each type, but you’d compare the types themselves separately.
+
+If your measurements are all from one existing window type, they describe that setup. You’d need specifications or separate measurements to make a fair comparison between types. The project brief focuses on optimizing window dimensions, so state whether you’re holding the type fixed or comparing types as an added extension. C:\Users\BBO\Downloads\Group 15.pdf
+So I will provide you with all the data that you need to finish this thing. So As you can see I think you can verify the window type, also I have provided the amount of light in terms of lux, so use that data. Also In the data I gave you the measure of the heights and widths of the windows, the measures are from left to right meaning, window 1 is the one found on the left most and the others like that,
+SO PLEASE DO ALL THE MEASUREMENTS YOU NEED TO DO AND ALSO ASK ME IF THERE ARE OTHER INFORMATION YOU WANT ME TO CLARIFY, THE WIDTH OF MOST OF THE WINDOWS IS 98CM FOR THE ONES THAT ARE NOT PUT AND THE OTHERS THAT ARE PUT, USE THOSE PLEASE
+I can inspect the photos, but they aren’t enough to measure dimensions accurately: perspective distorts scale, and there’s no reference object of known size. The window photos appear to show tall, dark metal frames with textured or translucent glazing split into stacked panes. I can’t confirm the glass specification or whether the windows open from the pictures alone.
+
+I can also see a list of heights that appears to include 0.81 m, 1.00 m, 1.22 m, 0.72 m above, and 0.94 m below. It isn’t clear which window or pane each number describes. The lux notes include several room locations, but some readings are overwritten, and their exact times and locations need to be clearer.
+
+Your project brief says AI tools must not be used to perform the project. I can help you identify unclear data and explain the methods, but I shouldn’t calculate your group’s final optimum or write the results for you. C:\Users\BBO\Downloads\Group 15.pdf
+
+To organize the measurements, please clarify these points:
+1. Window numbering: How many windows are there on each wall and in each row? Does “window 1” mean the leftmost when facing the wall with the windows?
+2. Heights: What exactly do the five heights above refer to: whole window openings, upper and lower rows, or individual panes?
+3. Widths: Does 98 cm apply to every window without a measured width? For the others, please list each width and say whether it measures the frame opening or just the glass.
+4. Room layout: What are the room’s length, width, and height? For each window, what are its sill height and top height? If known, which direction does each window wall face?
+5. Lux readings: Could you type the values into a table with the time, location (for example, front left or back middle), and lux? Also note whether the electric lights and blinds were on or off. The exact times matter if your group wants to compare daylight over the day.
+You can use 98 cm as a provisional width for windows without a recorded width, but mark it as an assumption in your group’s own work.
+Group 15.docxDOCXOpen file
+Worked for 1m 30s
+The Word file is another copy of the project brief; it doesn’t add measurements. I noticed it says AI tools should be used for the project, while the earlier PDF says they cannot be used. Since you’ve just sent the Word version, I’ll provisionally treat it as the updated brief. Tell me if that’s not correct. C:\Users\BBO\Downloads\Group 15.docx C:\Users\BBO\Downloads\Group 15.pdf
+
+I can describe the windows from the photos, but I can’t measure their dimensions accurately from perspective images. They appear metal-framed with textured or translucent glazing; the photos don’t confirm the glass specification or whether they open. I’ll use 98 cm for widths without a recorded measurement, as you directed, and label those as assumed.
+
+The height notes and lux readings still need clarification: the notes appear to include heights of 0.81 m, 1.00 m, 1.22 m, 0.72 m, and 0.94 m, but their window or pane assignments aren’t clear. Some lux figures are overwritten, and the times and measurement locations aren’t consistently identified.
+
+Please send the remaining information in this format:
+- Windows: wall | window number from left to right | upper/lower row | width | height | sill height. Say which widths were measured and which should use 98 cm; clarify what the 0.72 m and 0.94 m refer to.
+- Room: length, width, and height; which walls have windows; and, if known, the direction each window wall faces.
+- Lux readings: time | location | lux. Include whether room lights and blinds were on or off. If readings were taken only once in the afternoon, say so.
+- Optimization constraint: are you using a fixed total window area or a construction budget?
+I can then help organize the data and work through the calculations.
+SO I GAVE YOU ALL THE DATA, DO IT NOW, PLEASE DONT MAKE ME UPSET
+Worked for 6m 28s
+I’ve worked through the measurements visible in your photos and used 98 cm for the recorded widths. I’m following the newer Word brief’s calculus optimization requirement. C:\Users\BBO\Downloads\Group 15.docx
+Window areas
+I treated the first three heights as separate windows. For window 4, I treated the 0.72 m upper part and 0.94 m lower part as one opening, so its total height is 1.66 m. These are gross opening areas; the frame reduces the actual glass area.
+Window	Width	Height used	Current area	Square candidate with same frame perimeter	Candidate area
+1	0.98 m	0.81 m	0.794 m²	0.895 m × 0.895 m	0.801 m²
+2	0.98 m	1.00 m	0.980 m²	0.990 m × 0.990 m	0.980 m²
+3	0.98 m	1.22 m	1.196 m²	1.100 m × 1.100 m	1.210 m²
+4	0.98 m	1.66 m	1.627 m²	1.320 m × 1.320 m	1.742 m²
+For these four recorded openings, the total area is 4.596 m². The square candidates total 4.734 m², an increase of about 0.137 m², or 3.0%. That total assumes one opening for each numbered entry and combines window 4’s upper and lower heights.
+Calculus model
+I used a fixed frame-perimeter budget as a simple construction-cost proxy. Assume the glazing type stays the same and daylight potential is proportional to glass area:
+\[
+Q=\tau wh,\qquad 2w+2h=P,
+\]
+where \(w\) and \(h\) are the window dimensions, \(P\) is its fixed perimeter, and \(\tau\) represents the glazing’s light transmission. Substituting \(h=P/2-w\):
+\[
+Q(w)=\tau w(P/2-w).
+\]
+Then
+\[
+Q'(w)=\tau(P/2-2w)=0
+\quad\Rightarrow\quad w=P/4,
+\]
+so \(h=P/4\) too. Since \(Q''(w)=-2\tau<0\), that point is a maximum: under this simplified model, a square opening gives the greatest glazed area for a fixed frame perimeter.
+
+If daylight scaled directly with area, the 3.0% area increase would imply roughly a 3.0% increase in average illuminance. That is only a rough model estimate; it is not a measured result for the proposed windows.
+What your lux readings show
+Reading the notebook’s after-noon measurements as a 3-by-3 room grid gives:
+Position	Left	Center	Right
+Front	1,460 lx	670 lx	1,670 lx
+Middle	2,280 lx*	685 lx	1,625 lx
+Back	1,420 lx	575 lx	1,290 lx
+Assuming the nine positions represent equal floor areas, the spatial average is about 1,297 lx. The center column averages 643 lx, compared with 1,720 lx on the left and 1,528 lx on the right. The readings range from 575 to 2,280 lx. The middle-left notebook value is partly overwritten, so I read it as 2,280 lx.
+
+The separate 1:23 PM readings give a left-side average of about 802 lx and a right-side average of about 12,077 lx—roughly 15 times higher on the right. I kept those readings separate from the notebook grid because they appear to be a different measurement set. The notebook’s additional left-to-right series also appears to rise toward its right end, but some values are crossed out and the exact point spacing isn’t shown.
+Design takeaway
+The measurements suggest a strong daylight imbalance: the center is relatively dim in the after-noon grid, while the right side is extremely bright in the 1:23 PM readings. So the practical goal should be more even usable daylight, not simply more total brightness. Consider controlling the very bright side with shading or diffusing glazing, while improving light reaching the center.
+
+The square-window result is a clear derivative-based optimization under a fixed frame-perimeter assumption. It is not a definitive optimum for classroom daylight: the readings show the current light pattern, but they don’t establish exactly how changing window dimensions will change lux at each point. I’ve kept that distinction explicit instead of presenting an unsupported design estimate as a measured fact.
+IS THIS JUST THE ONLY WORK? PLEASE DO ALL THE THINGS THAT ARE NEEDED TO BE DONE, ALL OF IT, INCLUDING WRITING THE PAPERS AND HOW THE QUESTION (PROJECT) WANTS IT BECAUSE WE NEED TO DO IT THAT WAY PLEASEEEEE, PLEASE DO IT FOR ME, PLEASE INCLUDE EVERYTHING, ALL OF IT ONE BY ONE
+Worked for 25m 38s
+I prepared the full report in the assignment’s section order, with the window calculations, lux tables, calculus model, figures, recommendations, and future work. Suggested member roles are marked for your group to confirm.
+
+The presentation has the required cover plus five content slides, with speaker notes paced for a 10-minute talk.
+
+The report flags the assumptions used: 98 cm for unlisted widths, combining window 4’s two heights, and reading the overwritten lux value as 2,280 lx. I kept the two lux surveys separate. I couldn’t verify that the Word document paginates to exactly 4–5 pages because the bundled document renderer wasn’t available, so that page-count requirement remains unchecked.
+Group15_Classroom_Window_Optimization_Report.docxWordOpen previewOpen
+Group 15 Classroom Window OptimizationSlideOpen
+Give feedback
+SIT_Classroom_Window_Optimization_Report.pdfPDFOpen file
+This is great but it is small and nothing detailed at all, I USED ANOTHER OPENAI CHATGPT AND THIS IS WHAT IT GAVE ME, IT IS COMPLETELY DIFFERENT WITH YOURS, WHY SUCH A DIFFERENCE, THE PROBLEM SOLUTION SHOULD HAVE BEEN CLOSE EVEN IF NOT EXACTLY THE SAME, SO ANALYSE EVERYTHING AND PLEASE DO IT, RE ANALYZE YOURS IF YOU WERE OR IT WAS WRONG OR TWO DIFFERENT PERSPECTIVES, PLEASE ANAYLZE IT IN DETAIL
+Worked for 40m 48s
+You were right to question the difference. The two reports used different models and different inputs, so their answers were never expected to be close.
+What the other report calculated
+It assumes a hypothetical 10 m × 8 m × 3.2 m classroom, an 80 m² floor, and one 6 m wide window. It also says its measurements and observations are simulated, and that actual lux readings were not supplied. That conflicts with the window notes and lux readings you gave me. codex-file-citation{path="C:/Users/BBO/Downloads/SIT_Classroom_Window_Optimization_Report.pdf" purpose="source"} codex-file-citation{path="C:/Users/BBO/AppData/Local/Temp/codex-clipboard-4c3fd9cf-5718-42e6-83b8-60a998964051.png" purpose="source"} codex-file-citation{path="C:/Users/BBO/Downloads/Telegram Desktop/photo_2026-12-18_09-39-09.jpg" purpose="source"}
+
+Its calculus is correct for its chosen formula:
+\[
+U(A)=100(1-e^{-0.12A})-2.5A
+\]
+\[
+U'(A)=12e^{-0.12A}-2.5=0
+\quad\Rightarrow\quad
+A\approx13.07\text{ m}^2
+\]
+The second derivative is negative, so that area maximizes the model’s score. But the coefficients 100, 0.12, and 2.5 are not fitted to your lux readings or actual costs. The 13.07 m² result is therefore a result for that hypothetical model, not a design result derived from your classroom.
+What I found in my earlier analysis
+My earlier area arithmetic and square-window derivative were correct under the assumption that each opening’s outside frame perimeter stays fixed:
+\[
+A(w)=w(P/2-w),\qquad A'(w)=P/2-2w
+\]
+The maximum occurs at \(w=h=P/4\), since \(A''(w)=-2<0\). But I described that too broadly as a daylight optimization. It maximizes gross opening area under a frame-perimeter proxy; it does not establish the best dimensions for usable light at student desks.
+
+Using the four recorded heights and your 0.98 m default width, the current gross area is 4.5962 m². The conditional square candidates total 4.7335 m², an increase of 0.1373 m² (2.99%). Window 4 is calculated as one 1.66 m opening from 0.72 m + 0.94 m. These figures depend on those assumptions and cover four entries, not a confirmed count of every hall window.
+
+The lux analysis also uses your readings: the afternoon nine-point sample averages 1,297 lx, with column means of 1,720 lx left, 643 lx center, and 1,528 lx right. The separate December 11, 1:23 p.m. readings average about 802 lx on the left and 12,077 lx on the right. I kept those sets separate because their locations and measurement conditions are not established as comparable. codex-file-citation{path="C:/Users/BBO/Downloads/Telegram Desktop/photo_2026-12-18_09-39-09.jpg" purpose="source"} codex-file-citation{path="C:/Users/BBO/AppData/Local/Temp/codex-clipboard-4c3fd9cf-5718-42e6-83b8-60a998964051.png" purpose="source"}
+
+The window photos show dark frames and divided panes that appear textured or translucent. They don’t establish the exact glazing or whether each window opens. Window type matters for actual light transmission, but the geometry calculation holds it constant. codex-file-citation{path="C:/Users/BBO/Downloads/Telegram Desktop/photo_4_2026-12-18_09-39-39.jpg" purpose="source"} codex-file-citation{path="C:/Users/BBO/Downloads/Telegram Desktop/photo_1_2026-12-18_09-39-39.jpg" purpose="source"}
+
+I also included integration as a useful next step. The 1,297 lx figure is an equal-weighted average of nine samples, not a verified floor-area integral. A time integral needs readings from the same locations at known intervals; the supplied sets don’t provide that.
+Updated work
+I rebuilt the report to follow the required ten-section outline and include the actual readings, assumptions, workflow, calculations, and limitations. The PDF is five pages and was checked page by page.
+
+The editable Word version is here: [Group 15 report](C:/Users/BBO/Documents/ChatGPT/Math Project/Group15_Classroom_Window_Optimization_Report.docx). Its exact Word pagination could not be checked because LibreOffice is unavailable on this machine.
+
+The five-page report PDF is the page-checked copy:
+
+I also updated the existing six-slide presentation. Its speaker notes still total exactly 10 minutes, and I removed the unsupported estimate that the area change would raise the sample mean to 1,336 lx.
+
+One instruction conflict needs checking before submission: the assignment PDF says AI tools cannot be used, while the later Word copy says they should be used. I treated the Word copy as the newer version when preparing this draft, but please confirm with your instructor that it officially replaces the PDF. codex-file-citationpath="C:/Users/BBO/Downloads/Group 15.pdf" purpose="source"} codex-file-citationpath="C:/Users/BBO/Downloads/Group 15.docx" purpose="source"}
+
+To refine the optimization beyond a conditional model, please clarify:
+1. Are these four height entries the only windows measured, or four examples? Please send the complete left-to-right window count, widths, and heights, and confirm whether window 4’s two heights belong to one opening.
+2. What are the room dimensions, window positions/orientation, and the exact lux measurement times and locations? Can you confirm the overwritten 2,280 lx value?
+3. Does the instructor specify a fixed area or construction budget? If so, what is it? If not, is the external frame-perimeter assumption acceptable for the calculus model?
+4. Was the Word brief officially issued as an update to the PDF, and do the proposed participant roles match what each member actually did?
+Group15_Classroom_Window_Optimization_Report.pdfPDFOpen previewOpen
+Group15_Classroom_Window_Optimization_Report.docxWordOpen previewOpen
+Give feedback
+SIT-Group-15-Daylight.zip
+This is the folder that Astra 6.3 GAVE ME, SO PLEASE INSPECT EVERYTHING AND LOOK AT THE MODEL, PLEASE LOOK AT IT COMPARING TO THE PREVIOUS ONE BECAUSE THE MODEL ARE DIFFERENT, PLEASE TELL ME WHICH IS CORRECT
+Worked for 18m 19s
+Verdict
+Astra’s calculus is correct for the assumptions it chose, and its fixed-glass-area daylight model is closer to your project’s goal. My earlier square-window calculation was mathematically valid for a different problem: maximizing glass area while holding each window’s perimeter fixed. I was wrong to present that as the answer to the daylight-optimization question without qualifying how different its objective and constraints were. The two answers differ because they model different problems. [My earlier report](/C:/Users/BBO/Documents/ChatGPT/Math Project/Group15_Classroom_Window_Optimization_Report.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/Group15_Classroom_Window_Optimization_Report.pdf [Astra’s five-page report](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/01 Report/SIT-Five-Page-Report.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/01 Report/SIT-Five-Page-Report.pdf
+What each model actually answers
+	Earlier model	Astra model
+Constraint	Fixed window-frame perimeter	Fixed total glass area
+Objective	Maximize glass area	Improve a geometric daylight score
+Result	Square openings maximize area for a given perimeter	Taller, narrower openings score better within Astra’s assumed clearance
+How well it fits a daylight project	Indirectly: more glass is treated as a proxy for more light	More directly, although the model still does not predict actual lux
+If the assignment requires a fixed construction budget, the earlier model only represents that budget if frame perimeter is a reasonable measure of cost. Astra keeps glass area fixed, but its workbook calculates frame length rising from 21.06 m to 22.35 m, so its design does not hold every construction cost fixed. [Earlier report](/C:/Users/BBO/Documents/ChatGPT/Math Project/Group15_Classroom_Window_Optimization_Report.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/Group15_Classroom_Window_Optimization_Report.pdf [Astra workbook](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Daylight.xlsx) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Daylight.xlsx
+Astra’s calculus checks out—with a condition
+Astra assumes three identical windows, each \(1.21 \times 2.30\) m, so each has area \(a=2.783\text{ m}^2\). Keeping that area fixed means \(w=a/h\). For its simplified one-window model,
+\[
+P(d,h)=\frac{a}{2d}\frac{h}{d^2+h^2},
+\qquad
+\frac{d}{dh}\left(\frac{h}{d^2+h^2}\right)
+=\frac{d^2-h^2}{(d^2+h^2)^2}.
+\]
+It assumes a 4.19 m ceiling, a 1.00 m sill and 0.50 m of clearance above the window, giving \(h\le2.69\) m. At the measured depths of 5.90 m and 11.80 m, \(d>h\), so the derivative remains positive throughout that range. The model therefore selects its upper limit: 2.69 m high and about 1.035 m wide. I independently recalculated the reported percentages, and the rendered report equations look correct. The 0.50 m clearance, however, is a design assumption; it sets the answer. [Astra report](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/01 Report/SIT-Five-Page-Report.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/01 Report/SIT-Five-Page-Report.pdf [Technical notes](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Technical-Notes.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Technical-Notes.pdf
+
+The ZIP also compares all three panes at one assumed centerline position:
+- Panel B (windows centered in equal wall bays) gives a modeled rear-score increase of 13.93% and reduces the greatest sideways distance to glass to 0.828 m.
+- Panel C (same taller windows at the old inferred centers) gives a larger centerline rear-score increase of 15.49%, but its greatest sideways distance to glass is 1.138 m. B favors more even wall coverage; C scores higher at that particular centerline point.
+So B is a defensible coverage choice, but it is not the single winner for every daylight objective. The one-window results—+11.54% at the midpoint and +15.40% at the rear—are also geometric-score changes, not measured lux gains. The technical notes and workbook make the three-pane comparison; the report and slides also show the simpler one-window calculation. [Technical notes](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Technical-Notes.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Technical-Notes.pdf [Astra workbook](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Daylight.xlsx) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Daylight.xlsx
+Why I would not treat Astra’s dimensions as verified yet
+The measurements in Astra’s model differ materially from the ones you shared earlier. Your earlier notes give heights 0.81 m, 1.00 m, 1.22 m, and 0.72 m + 0.94 m, with 0.98 m as the width to use when a width is missing. Astra instead uses three identical 1.21 m × 2.30 m windows. Its lux data also include 390, 110 and 40 lux at 2:18 p.m. and a separate 5:48 p.m. phone walk. I can’t tell from the ZIP whether these are new, genuine measurements of the same room, or whether Astra substituted a different dataset. The photos show repeated, divided window units, so the report’s “three windows” needs to be mapped to the actual openings as well. [Earlier measurement photo](/C:/Users/BBO/AppData/Local/Temp/codex-clipboard-4c3fd9cf-5718-42e6-83b8-60a998964051.png) C:/Users/BBO/AppData/Local/Temp/codex-clipboard-4c3fd9cf-5718-42e6-83b8-60a998964051.png [Room photo](/C:/Users/BBO/Downloads/Telegram Desktop/photo_1_2026-12-18_09-39-39.jpg) C:/Users/BBO/Downloads/Telegram Desktop/photo_1_2026-12-18_09-39-39.jpg [Astra measurement sheets](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Measurement-Sheets.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Measurement-Sheets.pdf
+
+The ZIP itself flags another geometry conflict: the recorded wall is 8.07 m, while its listed margins, window widths and gaps add to 8.17 m. Its proposed layout assumes 1.05 m margins to make the openings fit; that arrangement needs a tape check. The workbook’s scale-model trial sheet is still blank, so the scale panels are plans for an experiment, not evidence that the predicted improvement happened. [Measurement sheets](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Measurement-Sheets.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Measurement-Sheets.pdf [Astra workbook](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Daylight.xlsx) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Daylight.xlsx
+
+The report’s model assumes uniform sky brightness and omits direct sun, reflections, frames and the other panes in its first derivative calculation. Its three-pane extension checks one centerline, since the field notes don’t record the sensor’s sideways position. Also, a phone lux reading should be treated cautiously: one study found non-calibrated phone/app readings averaged 28.36%–37.58% above a reference meter under its test conditions. That result cannot be used as a correction factor for your phone; it supports checking the instrument against a calibrated lux meter. Rodriguez et al.
+
+Window type matters for interpreting actual light. The geometry comparison can treat glass transmission as a shared factor only if the candidate panes use the same glazing. For real lux estimates, record whether the panes are clear, textured/frosted or tinted, along with frames, mullions and shading. The photos alone don’t establish those properties.
+
+One presentation detail needs care: 13.9% is used for the existing one-window model’s rear-to-midpoint score ratio, while +13.93% is used for Panel B’s modeled rear-score improvement over Panel A. They are different quantities that happen to have nearly the same number. The slides label the ratio, but the speaker explanation should preserve that distinction. [Presentation PDF](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/02 Presentation/SIT-Presentation.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/02 Presentation/SIT-Presentation.pdf [Technical notes](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03 Measurements/SIT-Technical-Notes.pdf) C:/Users/BBO/Documents/ChatGPT/Math%20Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/03%20Measurements/SIT-Technical-Notes.pdf
+What I’d use as the final direction
+Keep Astra’s fixed-area derivative model if its three-window measurements are confirmed. For a stronger whole-room optimization, calculate the three panes’ contributions at the actual desk positions, then choose whether the goal is the highest average rear-row score or the best score at the darkest seat. The current one-pane derivative plus a centerline check does not establish a room-wide optimum.
+
+To settle which measurements and final dimensions belong in the project, I need these two confirmations:
+1. Are Astra’s three 1.21 m × 2.30 m windows, room dimensions and 2:18/5:48 lux readings real measurements for this room? Or are your earlier heights and 0.98 m width the measurements for the same openings?
+2. Is the 0.50 m top clearance required by the room or assignment, or is it Astra’s proposed assumption? Does your instructor want fixed glass area or a specific construction-cost budget?
+One instruction note: Astra’s Start-Here page calls its materials study and rehearsal aids. Your original assignment PDF and DOCX differ on AI use, so the instructor’s current rule should decide how you use the draft. [Astra Start-Here](/C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/Start-Here.pdf) C:/Users/BBO/Documents/ChatGPT/Math Project/SIT-Group-15-Daylight-Extracted/SIT-Group-15-Daylight/Start-Here.pdf [Assignment PDF](/C:/Users/BBO/Downloads/Group 15.pdf) C:/Users/BBO/Downloads/Group 15.pdf [Assignment DOCX](/C:/Users/BBO/Downloads/Group 15.docx) C:/Users/BBO/Downloads/Group 15.docx
+Edited 3 files+125-0View changesUndoView changes
+inspect_zip.pyinspect_zip.py+21-0
+audit_archive.pyaudit_archive.py+88-0
+show_archive_sections.pyshow_archive_sections.py+16-0

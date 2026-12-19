@@ -1,0 +1,6 @@
+{
+  "name": "SIT Classroom Window Optimizer",
+  "description": "Calculus I classroom window optimization workbook, interactive simulator, 12-slide presentation deck, and 5-page academic report for SIT Group 15.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
